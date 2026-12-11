@@ -1,0 +1,19 @@
+
+
+# Dependencies
+node_modules/
+
+# Visual Studio
+.vs/
+
+# Playwright test output
+test-results/
+playwright-report/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db

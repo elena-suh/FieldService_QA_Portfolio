@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Service Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Login screen -->
+    <div class="login-container" id="loginScreen">
+        <h1>Field Service Management</h1>
+        <p>Please sign in to continue</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+
+    <!-- Main dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+
+        <header>
+            <h1>Field Service Management</h1>
+            <div>
+                <span id="welcomeMessage"></span>
+                <button id="logoutButton">Logout</button>
+            </div>
+        </header>
+
+        
+<main>
+    <h2>Work Order Management</h2>
+
+    <!-- Search and filters -->
+    <div class="filters">
+        <input type="text"
+               id="searchInput"
+               placeholder="Search Order by ID or Description">
+
+        <select id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="New">New</option>
+            <option value="Assigned">Assigned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <select id="priorityFilter">
+            <option value="">All priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+    </div>
+
+    <!-- Work order operations -->
+    <div class="operations-container">
+
+        <!-- Create New Work Order -->
+        <div class="create-order">
+            <h3>Create New Work Order</h3>
+
+            <form id="createOrderForm">
+                <label for="description">Description</label>
+                <input type="text"
+                       id="description"
+                       placeholder="Enter work order description"
+                       required>
+
+                <label for="newPriority">Priority</label>
+                <select id="newPriority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <button type="submit">Create Work Order</button>
+            </form>
+
+            <p id="createMessage"></p>
+        </div>
+
+        <!-- Assign Technician -->
+        <div class="create-order">
+            <h3>Assign Technician</h3>
+
+            <form id="assignmentForm">
+                <label for="assignmentOrder">Work Order</label>
+                <select id="assignmentOrder" required>
+                    <option value="">Select work order</option>
+                </select>
+
+                <label for="assignmentTechnician">Technician</label>
+                <select id="assignmentTechnician" required>
+                    <option value="">Select technician</option>
+                </select>
+
+                <button type="submit">Assign Technician</button>
+            </form>
+
+            <p id="assignmentMessage"></p>
+        </div>
+
+        <!-- Complete Work Order -->
+        <div class="create-order">
+            <h3>Complete Work Order</h3>
+
+            <form id="completionForm">
+                <label for="completionOrder">Work Order</label>
+                <select id="completionOrder" required>
+                    <option value="">Select work order</option>
+                </select>
+
+                <label for="completionNotes">Completion Notes</label>
+                <textarea id="completionNotes"
+                          placeholder="Describe the work completed"
+                          rows="4"
+                          required></textarea>
+
+                <button type="submit">Complete Work Order</button>
+            </form>
+
+            <p id="completionMessage"></p>
+        </div>
+
+    </div>
+
+    <!-- Work orders table -->
+    <section class="work-orders-section">
+        <h3>Work Orders</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Work Order ID</th>
+                    <th>Description</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Technician</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="workOrdersTable">
+            </tbody>
+        </table>
+
+        <p id="orderCount"></p>
+    </section>
+
+</main>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

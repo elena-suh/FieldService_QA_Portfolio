@@ -1,0 +1,216 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f7;
+    margin: 0;
+    color: #26364a;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.login-container {
+    background: white;
+    padding: 35px;
+    width: 350px;
+    margin: 100px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+    .login-container h1,
+    .login-container p {
+        text-align: center;
+    }
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #1769aa;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+form button {
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #10558c;
+}
+
+.dashboard header {
+    background: #26364a;
+    color: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .dashboard header h1 {
+        font-size: 22px;
+    }
+
+    .dashboard header button {
+        background: #d9534f;
+        margin-left: 15px;
+    }
+
+main {
+    padding: 30px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+    .filters input {
+        flex: 1;
+    }
+
+   .operations-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+    .operations-container > div {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #e8edf3;
+}
+
+#orderCount {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .operations-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .operations-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .dashboard header {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+
+.create-order {
+    background: white;
+    padding: 20px;
+    margin-bottom: 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    min-width: 0;
+}
+
+.create-order h3 {
+    margin-top: 0;
+    min-height: 44px;
+}
+
+.work-orders-section {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+.work-orders-section h3 {
+    margin-bottom: 15px;
+}
+
+#createOrderForm {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+    #createOrderForm button {
+        margin-top: 60px;
+    }
+
+
+#assignmentForm {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+    #assignmentForm button {
+        margin-top: 60px;
+    }
+
+
+textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    resize: vertical;
+}
+
+#completionForm {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+    #completionForm button {
+        margin-top: 15px;
+    }
