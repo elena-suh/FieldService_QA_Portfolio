@@ -1,4 +1,4 @@
-// Here are 29 API tests
+// Here are 33 API tests
 
 const { test, expect } = require('@playwright/test');
 
@@ -803,7 +803,7 @@ test('PUT /api/work-orders/:id/assign should reject a Completed work order', asy
 
     expect(responseBody.success).toBe(false);
     expect(responseBody.message).toBe(
-        'Completed work orders cannot be reassigned'
+        'In Progress or Completed work orders cannot be reassigned'
     );
 });
 
@@ -953,4 +953,201 @@ test('GET /api/work-orders should return the updated work order after a status c
     expect(updatedOrder.technician).toBe(technician.name);
 });
 
+
+test('POST /api/login should authenticate a valid technician user', async ({ request }) => {
+
+    const response = await request.post('/api/login', {
+        data: {
+            username: 'technician',
+            password: 'tech123'
+        }
+    });
+
+    expect(response.status()).toBe(200);
+
+    const responseBody = await response.json();
+
+    expect(responseBody.status).toBe('success');
+    expect(responseBody.message).toBe('Login successful');
+    expect(responseBody.user.username).toBe('technician');
+    expect(responseBody.user.role).toBe('Technician');
+});
+
+
+test('PUT /api/work-orders/:id/unassign should unassign an In Progress work order', async ({ request }) => {
+
+    // Create a work order
+    const createResponse = await request.post('/api/work-orders', {
+        data: {
+            description: 'API unassign In Progress test',
+            priority: 'High'
+        }
+    });
+
+    expect(createResponse.status()).toBe(201);
+
+    const createdOrder = await createResponse.json();
+    const orderId = createdOrder.workOrder.id;
+
+    // Get technicians
+    const techniciansResponse = await request.get('/api/technicians');
+    expect(techniciansResponse.status()).toBe(200);
+
+    const technicians = await techniciansResponse.json();
+
+    // Assign technician
+    const assignmentResponse = await request.put(`/api/work-orders/${orderId}/assign`, {
+        data: {
+            technicianId: technicians[0].id
+        }
+    });
+
+    expect(assignmentResponse.status()).toBe(200);
+
+    // Change status to In Progress
+    const statusResponse = await request.put(`/api/work-orders/${orderId}/status`, {
+        data: {
+            status: 'In Progress'
+        }
+    });
+
+    expect(statusResponse.status()).toBe(200);
+
+    // Unassign technician
+    const unassignResponse = await request.put(`/api/work-orders/${orderId}/unassign`);
+
+    expect(unassignResponse.status()).toBe(200);
+
+    const responseBody = await unassignResponse.json();
+
+    expect(responseBody.success).toBe(true);
+    expect(responseBody.workOrder.status).toBe('New');
+    expect(responseBody.workOrder.technician).toBe(null);
+});
+
+
+test('PUT /api/work-orders/:id/complete should reject completing an already Completed work order', async ({ request }) => {
+
+    // Create a work order
+    const createResponse = await request.post('/api/work-orders', {
+        data: {
+            description: 'API duplicate completion test',
+            priority: 'High'
+        }
+    });
+
+    expect(createResponse.status()).toBe(201);
+
+    const createdOrder = await createResponse.json();
+    const orderId = createdOrder.workOrder.id;
+
+    // Get technicians
+    const techniciansResponse = await request.get('/api/technicians');
+    expect(techniciansResponse.status()).toBe(200);
+
+    const technicians = await techniciansResponse.json();
+
+    // Assign technician
+    const assignmentResponse = await request.put(`/api/work-orders/${orderId}/assign`, {
+        data: {
+            technicianId: technicians[0].id
+        }
+    });
+
+    expect(assignmentResponse.status()).toBe(200);
+
+    // Change status to In Progress
+    const statusResponse = await request.put(`/api/work-orders/${orderId}/status`, {
+        data: {
+            status: 'In Progress'
+        }
+    });
+
+    expect(statusResponse.status()).toBe(200);
+
+    // Complete the work order for the first time
+    const firstCompletionResponse = await request.put(`/api/work-orders/${orderId}/complete`, {
+        data: {
+            completionNotes: 'Initial completion'
+        }
+    });
+
+    expect(firstCompletionResponse.status()).toBe(200);
+
+    // Attempt to complete it again
+    const secondCompletionResponse = await request.put(`/api/work-orders/${orderId}/complete`, {
+        data: {
+            completionNotes: 'Attempted duplicate completion'
+        }
+    });
+
+    expect(secondCompletionResponse.status()).toBe(400);
+
+    const responseBody = await secondCompletionResponse.json();
+
+    expect(responseBody.success).toBe(false);
+    expect(responseBody.message).toBe('Only In Progress work orders can be completed');
+});
+
+
+test('PUT /api/work-orders/:id/assign should reject reassignment of an In Progress work order', async ({ request }) => {
+
+    // Create a work order
+    const createResponse = await request.post('/api/work-orders', {
+        data: {
+            description: 'API reassignment In Progress test',
+            priority: 'High'
+        }
+    });
+
+    expect(createResponse.status()).toBe(201);
+
+    const createdOrder = await createResponse.json();
+    const orderId = createdOrder.workOrder.id;
+
+    // Get technicians
+    const techniciansResponse = await request.get('/api/technicians');
+    expect(techniciansResponse.status()).toBe(200);
+
+    const technicians = await techniciansResponse.json();
+
+    // Ensure two technicians are available
+    expect(technicians.length).toBeGreaterThanOrEqual(2);
+
+    // Assign the first technician
+    const assignmentResponse = await request.put(`/api/work-orders/${orderId}/assign`, {
+        data: {
+            technicianId: technicians[0].id
+        }
+    });
+
+    expect(assignmentResponse.status()).toBe(200);
+
+    // Change status to In Progress
+    const statusResponse = await request.put(`/api/work-orders/${orderId}/status`, {
+        data: {
+            status: 'In Progress'
+        }
+    });
+
+    expect(statusResponse.status()).toBe(200);
+
+    const statusBody = await statusResponse.json();
+
+    expect(statusBody.workOrder.status).toBe('In Progress');
+
+    // Attempt to reassign to the second technician
+    const reassignmentResponse = await request.put(`/api/work-orders/${orderId}/assign`, {
+        data: {
+            technicianId: technicians[1].id
+        }
+    });
+
+    expect(reassignmentResponse.status()).toBe(400);
+
+    const responseBody = await reassignmentResponse.json();
+
+    expect(responseBody.success).toBe(false);
+    expect(responseBody.message).toBe('In Progress or Completed work orders cannot be reassigned');
+});
 

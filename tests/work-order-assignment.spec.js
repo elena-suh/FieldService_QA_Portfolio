@@ -87,13 +87,25 @@ test('Admin should reassign a work order to a different technician', async ({ pa
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
+    // Create a unique work order for this test
+    const testDescription = `Reassignment test order ${Date.now()}`;
+
+    await page.locator('#description').fill(testDescription);
+    await page.locator('#newPriority').selectOption('High');
+    await page.locator('#createOrderForm button[type="submit"]').click();
+
+    // Select the newly created work order
     const orderDropdown = page.locator('#assignmentOrder');
     const technicianDropdown = page.locator('#assignmentTechnician');
 
-    // Select a work order
-    await orderDropdown.selectOption({ index: 1 });
+    const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
 
-    const selectedOrderId = await orderDropdown.inputValue();
+    await expect(orderOption).toHaveCount(1);
+
+    const selectedOrderId = await orderOption.getAttribute('value');
+
+    await orderDropdown.selectOption(selectedOrderId);
 
     // Select the first technician
     await technicianDropdown.selectOption({ index: 1 });
@@ -142,12 +154,24 @@ test('Admin should unassign a technician from a work order successfully', async 
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
-    // Select a work order
-    const orderDropdown = page.locator('#assignmentOrder');
-    await expect(orderDropdown.locator('option').nth(1)).toBeAttached();
+    // Create a unique work order for this test
+const testDescription = `Unassign test order ${Date.now()}`;
 
-    const orderId = await orderDropdown.locator('option').nth(1).getAttribute('value');
-    await orderDropdown.selectOption({ index: 1 });
+await page.locator('#description').fill(testDescription);
+await page.locator('#newPriority').selectOption('High');
+await page.locator('#createOrderForm button[type="submit"]').click();
+
+// Select the newly created work order
+const orderDropdown = page.locator('#assignmentOrder');
+
+const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
+
+await expect(orderOption).toHaveCount(1);
+
+const orderId = await orderOption.getAttribute('value');
+
+await orderDropdown.selectOption(orderId);
 
     // Select a technician
     const technicianDropdown = page.locator('#assignmentTechnician');
@@ -187,12 +211,24 @@ test('Admin should unassign an In Progress work order successfully', async ({ pa
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
-    // Select a work order
-    const orderDropdown = page.locator('#assignmentOrder');
-    await expect(orderDropdown.locator('option').nth(1)).toBeAttached();
+    // Create a unique work order for this test
+const testDescription = `In Progress unassign test ${Date.now()}`;
 
-    const orderId = await orderDropdown.locator('option').nth(1).getAttribute('value');
-    await orderDropdown.selectOption({ index: 1 });
+await page.locator('#description').fill(testDescription);
+await page.locator('#newPriority').selectOption('High');
+await page.locator('#createOrderForm button[type="submit"]').click();
+
+// Select the newly created work order
+const orderDropdown = page.locator('#assignmentOrder');
+
+const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
+
+await expect(orderOption).toHaveCount(1);
+
+const orderId = await orderOption.getAttribute('value');
+
+await orderDropdown.selectOption(orderId);
 
     // Select a technician
     const technicianDropdown = page.locator('#assignmentTechnician');

@@ -190,10 +190,10 @@ app.put('/api/work-orders/:id/assign', (req, res) => {
         });
     }
 
-    if (order.status === 'Completed') {
+    if (order.status === 'In Progress' || order.status === 'Completed') {
         return res.status(400).json({
             success: false,
-            message: 'Completed work orders cannot be reassigned'
+            message: 'In Progress or Completed work orders cannot be reassigned'
         });
     }
 

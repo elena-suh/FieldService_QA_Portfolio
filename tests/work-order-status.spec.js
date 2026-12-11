@@ -13,12 +13,25 @@ test('Admin should update a work order status successfully', async ({ page }) =>
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
-    // Select a work order
-    const orderDropdown = page.locator('#assignmentOrder');
-    await expect(orderDropdown.locator('option').nth(1)).toBeAttached();
 
-    const orderId = await orderDropdown.locator('option').nth(1).getAttribute('value');
-    await orderDropdown.selectOption({ index: 1 });
+    // Create a new work order
+    const testDescription = `Status update test order ${Date.now()}`;
+
+await page.locator('#description').fill(testDescription);
+    await page.locator('#newPriority').selectOption('High');
+    await page.locator('#createOrderForm button[type="submit"]').click();
+
+    // Select the newly created work order
+    const orderDropdown = page.locator('#assignmentOrder');
+
+    const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
+
+    await expect(orderOption).toBeAttached();
+
+    const orderId = await orderOption.getAttribute('value');
+
+    await orderDropdown.selectOption(orderId);
 
     // Select a technician
     await page.locator('#assignmentTechnician').selectOption({ index: 1 });
@@ -28,8 +41,8 @@ test('Admin should update a work order status successfully', async ({ page }) =>
 
     // Find the work order
     const orderRow = page.locator('#workOrdersTable tr')
-        .filter({ hasText: orderId });
-
+        .filter({ hasText: testDescription });
+    
     await expect(orderRow.locator('td:nth-child(4)'))
         .toHaveText('Assigned');
 

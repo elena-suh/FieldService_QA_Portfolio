@@ -13,12 +13,24 @@ test('Admin should complete an In Progress work order successfully', async ({ pa
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
-    // Select a work order
-    const orderDropdown = page.locator('#assignmentOrder');
-    await expect(orderDropdown.locator('option').nth(1)).toBeAttached();
+    // Create a unique work order for this test
+const testDescription = `Completion test order ${Date.now()}`;
 
-    const orderId = await orderDropdown.locator('option').nth(1).getAttribute('value');
-    await orderDropdown.selectOption({ index: 1 });
+await page.locator('#description').fill(testDescription);
+await page.locator('#newPriority').selectOption('High');
+await page.locator('#createOrderForm button[type="submit"]').click();
+
+// Select the newly created work order
+const orderDropdown = page.locator('#assignmentOrder');
+
+const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
+
+await expect(orderOption).toHaveCount(1);
+
+const orderId = await orderOption.getAttribute('value');
+
+await orderDropdown.selectOption(orderId);
 
     // Select a technician
     const technicianDropdown = page.locator('#assignmentTechnician');
@@ -103,12 +115,24 @@ test('Admin should not complete a work order without completion notes', async ({
     // Wait for work orders to load
     await expect(page.locator('#workOrdersTable tr').first()).toBeVisible();
 
-    // Assign a technician and move a work order to In Progress
-    const orderDropdown = page.locator('#assignmentOrder');
-    await expect(orderDropdown.locator('option').nth(1)).toBeAttached();
+    // Create a unique work order for this test
+const testDescription = `Missing notes test order ${Date.now()}`;
 
-    const orderId = await orderDropdown.locator('option').nth(1).getAttribute('value');
-    await orderDropdown.selectOption({ index: 1 });
+await page.locator('#description').fill(testDescription);
+await page.locator('#newPriority').selectOption('High');
+await page.locator('#createOrderForm button[type="submit"]').click();
+
+// Select the newly created work order
+const orderDropdown = page.locator('#assignmentOrder');
+
+const orderOption = orderDropdown.locator('option')
+    .filter({ hasText: testDescription });
+
+await expect(orderOption).toHaveCount(1);
+
+const orderId = await orderOption.getAttribute('value');
+
+await orderDropdown.selectOption(orderId);
 
     await page.locator('#assignmentTechnician').selectOption({ index: 1 });
     await page.locator('#assignmentForm button[type="submit"]').click();
