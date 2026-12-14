@@ -1,4 +1,4 @@
-# AI-Assisted QA Automation Portfolio
+# QA Automation Portfolio
 ## Field Service Management System
 
 ### Project Overview
