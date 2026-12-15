@@ -1,12 +1,20 @@
+
 {
-  "name": "automation_workorder",
+  "name": "fieldservice-qa-portfolio",
   "version": "1.0.0",
-  "description": "",
-  "main": "work-orders.js",
+  "description": "AI-assisted QA automation portfolio for a Field Service Management application using Playwright and GitHub Actions.",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js"
   },
-  "keywords": [],
+  "keywords": [
+    "QA",
+    "Playwright",
+    "test-automation",
+    "API-testing",
+    "UI-testing",
+    "GitHub-Actions"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -18,3 +26,4 @@
     "wait-on": "^9.5.1"
   }
 }
+
