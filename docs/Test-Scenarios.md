@@ -1,57 +1,73 @@
 
-# Field Service Management System
-## Login Test Scenarios
 
-### Feature: User Authentication
+# Field Service Management System — Test Documentation
 
-| Test ID | Scenario | Test Data | Expected Result | Actual Result | Status |
-|---|---|---|---|---|---|
-| TC01 | Login as Admin | admin / admin123 | Login successful | Login successful | PASS |
-| TC02 | Login as Technician | technician / tech123 | Login successful | Login successful | PASS |
-| TC03 | Login with incorrect password | admin / wrong123 | Error message displayed | Error message displayed | PASS |
-| TC04 | Login with unknown username | unknown / test123 | Error message displayed | Error message displayed | PASS |
+## 1. Manual Testing Summary
 
-### Test Summary
+Manual functional testing was performed to validate the main application features and user workflows.
 
-- Total test cases: 4
-- Passed: 4
-- Failed: 0
-- Execution type: Manual functional testing
-- Feature tested: User authentication
-
-### Observations
-
-- Both valid demo accounts authenticated successfully.
-- Invalid credentials were rejected.
-- The application displayed appropriate error messages.
+**Features covered:**
+- User authentication: valid and invalid login credentials for Admin and Technician roles.
+- Work order management: viewing, searching, filtering, and creating work orders.
+- Technician management: viewing technicians and assigning them to work orders.
+- Work order status management: validating status updates and business rules.
+- Work order completion: completing work orders with notes.
+- User session management: logout functionality.
 
 
-## Work Order Management — Manual Test Results
+## 2. Automated Testing — Playwright
 
-| ID | Test Scenario | Expected Result | Actual Result | Status |
-|---|---|---|---|---|
-| TC05 | View work orders after login | Work order table displays available orders | Five initial work orders displayed | PASS |
-| TC06 | Search by work order ID | Matching work order is displayed | Search returned the matching order | PASS |
-| TC07 | Search by description | Matching work order is displayed | Search returned the matching order | PASS |
-| TC08 | Filter by status | Only orders with the selected status are displayed | Status filter worked | PASS |
-| TC09 | Filter by priority | Only orders with the selected priority are displayed | Priority filter worked | PASS |
-| TC10 | Create a work order | New order is saved and displayed with a generated ID | Two new orders created successfully | PASS |
-| TC11 | View technicians | Technician list is displayed | Three technicians returned | PASS |
-| TC12 | Assign technician to work order | Selected technician is assigned and status becomes Assigned | Assignments to John Smith and Sarah Johnson succeeded | PASS |
-| TC13 | Set Assigned status without a technician | System rejects the update | Update was rejected | PASS |
-| TC14 | Update work order status | Selected status is saved and displayed | Status updates worked | PASS |
-| TC15 | Complete an In Progress work order with notes | Order becomes Completed and notes are saved | Completion succeeded | PASS |
-| TC16 | Verify completed order in completion form | Completed order is no longer available for completion | Order disappeared from the completion dropdown | PASS |
-| TC17 | Logout | User returns to the login screen | Logout worked | PASS |
+### UI Automation
 
-## Additional Testing — Not Yet Executed
+UI tests validate application functionality and user workflows through browser interactions.
 
-The following scenarios are planned for API automation:
+Coverage includes, but is not limited to:
+- Login page display and user authentication
+- Work order dashboard and data display
+- Work order search and filtering
+- Work order creation and input validation
+- Technician assignment, reassignment, and unassignment
+- Work order status updates
+- Work order completion and completion notes
+- Business rule enforcement and availability of actions based on work order status
 
-- Login with missing username or password.
-- Create a work order with an invalid priority.
-- Create a work order with an empty description through the API.
-- Assign a non-existent technician.
-- Update a non-existent work order.
-- Attempt to complete an order that is not In Progress.
-- Attempt to complete an order without completion notes through the API.
+### API Automation
+
+API tests validate backend endpoints directly, covering successful operations, negative scenarios, input validation, and business rules.
+
+Coverage includes, but is not limited to:
+- API health check
+- User authentication for Admin and Technician
+- Work order retrieval and creation
+- Technician retrieval
+- Work order assignment, reassignment, and unassignment
+- Work order status updates
+- Work order completion
+- Missing and invalid input validation
+- Non-existent resource handling
+- Business rule enforcement for work order status transitions
+
+### Test Execution Results
+
+| Metric | Result |
+|---|---|
+| Automation framework | Playwright |
+| UI tests | 25 |
+| API tests | 33 |
+| Total automated tests | 58 |
+| Latest execution | All tests passed |
+| Browser | Chromium |
+
+*Results reflect the latest confirmed test execution.*
+
+## 3. Continuous Integration — GitHub Actions
+
+Automated tests run through GitHub Actions on pushes to the main branch and pull requests targeting main.
+
+The workflow:
+- Checks out the repository.
+- Sets up Node.js and installs dependencies.
+- Installs the Playwright browser.
+- Starts the application server.
+- Executes the Playwright test suite.
+- Generates and uploads an HTML test report as a GitHub Actions artifact.

@@ -1,64 +1,112 @@
 # QA Automation Portfolio
-## Field Service Management System
+## Project Overview
 
-### Project Overview
+This project demonstrates an end-to-end QA approach for a Field Service Management (FSM) application, simulating a utility field-service environment.
 
-This project demonstrates a practical QA automation approach for a Field Service Management (FSM) application.
+The application allows office staff to manage work orders, assign technicians, update work order statuses, and record completion notes.
 
-The application simulates a utility field-service environment where office staff can manage work orders, assign technicians, update work order statuses, and record completion notes.
+The project demonstrates practical QA skills across application testing, UI automation, API testing, AI-assisted test design, and Continuous Integration (CI).
 
-The project is designed to demonstrate manual testing, UI automation, API testing, AI-assisted test design, and CI/CD practices.
+## Application Features
 
-### Application Features
-
-- User login with role-based demo accounts
+- Role-based demo login (Admin and Technician)
 - Work order creation and management
 - Technician management
-- Work order assignment
+- Work order assignment and unassignment
 - Work order status updates
 - Work order search and filtering
 - Work order completion with notes
+- Business rule validation and error handling
 
-### Technology Stack
+## Technology Stack
 
 | Area | Technology |
 |---|---|
 | Backend | Node.js, Express |
 | Frontend | HTML, CSS, JavaScript |
-| UI Automation | Playwright (planned) |
-| API Testing | Playwright API testing (planned) |
+| UI Automation | Playwright |
+| API Testing | Playwright API testing |
 | AI Assistance | GitHub Copilot |
-| CI/CD | GitHub Actions (planned) |
+| CI | GitHub Actions |
+| Version Control | Git, GitHub |
 
-### Project Structure
+## Project Structure
 
 ```text
-AutomationPortfolio/
+FieldService_QA_Portfolio/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+├── docs/
+│   └── Test-Scenarios.md
 ├── public/
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
 ├── src/
 │   └── server.js
-├── docs/
-│   └── Test-Scenarios.md
+├── tests/
+│   ├── api.spec.js
+│   ├── login.spec.js
+│   ├── work-order-assignment.spec.js
+│   ├── work-order-completion.spec.js
+│   ├── work-order-status.spec.js
+│   └── work-orders.spec.js
 ├── package.json
+├── package-lock.json
+├── playwright.config.js
 └── README.md
 ```
 
-### How to Run the Application
+## Test Automation
 
-**Prerequisites**
+The project includes manual functional testing and automated UI and API testing using Playwright.
+
+| Testing Type | Test Coverage |
+|---|---|
+| Manual Testing | 17 test cases covering core application functionality |
+| UI Automation | 25 Playwright tests |
+| API Automation | 33 Playwright tests |
+
+**Latest automated test execution: 58 passed, 0 failed.**
+
+Testing coverage includes authentication, work order management, technician assignment, status transitions, completion workflows, input validation, negative scenarios, and business rule enforcement.
+
+Detailed test scenarios and execution results are available in [Test Documentation](docs/Test-Scenarios.md).
+
+
+## Continuous Integration – GitHub Actions
+
+A GitHub Actions workflow automatically executes the Playwright test suite when code is pushed to the main branch or a pull request is created.
+
+The workflow:
+
+1. Checks out the repository.
+2. Sets up Node.js.
+3. Installs project dependencies.
+4. Installs the Playwright browser.
+5. Starts the application server.
+6. Executes automated Playwright tests.
+7. Generates and uploads an HTML test report.
+
+The HTML test report is retained as a GitHub Actions artifact for 14 days.
+
+[View GitHub Actions workflow](.github/workflows/playwright.yml)
+
+## How to Run the Application
+
+### Prerequisites
+
 - Node.js
 - npm
 
-**Installation**
+### Installation
 
 ```bash
 npm install
 ```
 
-**Start the application**
+### Start the application
 
 ```bash
 npm start
@@ -68,33 +116,33 @@ Open the application in your browser:
 
 http://localhost:3000
 
-### Demo Credentials
+### Run Automated Tests
+
+In a separate terminal:
+
+```bash
+npx playwright test
+```
+
+To display individual test results:
+
+```bash
+npx playwright test --reporter=list
+```
+
+## Demo Credentials
 
 | Role | Username | Password |
 |---|---|---|
 | Admin | admin | admin123 |
 | Technician | technician | tech123 |
 
-### Testing
-
-Manual functional testing has been performed for the main application features.
-
-Test scenarios and execution results are documented in:
-
-`docs/Test-Scenarios.md`
-
-Planned automation coverage includes:
-- UI functional and regression tests
-- API positive and negative tests
-- Input validation and error handling
-- Automated test execution through GitHub Actions
-
-### Current Limitations
+## Current Limitations
 
 - Application data is stored in memory and resets when the server restarts.
 - Authentication is simplified for demonstration purposes and is not production-grade security.
-- Automated UI and API tests are planned for subsequent project phases.
+- The application is a QA demonstration project, not a production-ready FSM system.
 
-### Project Goals
+## Project Goals
 
-The goal is to demonstrate practical QA skills through a working application and a structured testing approach, including the use of AI tools to support test design, automation development, and code review.
+The goal of this portfolio project is to demonstrate a practical QA workflow, combining application functionality, structured test design, UI and API automation, AI-assisted testing, and automated CI execution.
